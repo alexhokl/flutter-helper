@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1
+
+- `taskfiles/flutter.yml`: `flutter-coverage` and `flutter-coverage-html`
+  leave the generated gRPC code in `lib/proto` out of `coverage/lcov.info`
+  (needs `lcov`).
+
 ## 0.1.0
 
 - `grpc.dart`: `GrpcChannelHolder`, `isLoopbackHost`, `ServiceException`,

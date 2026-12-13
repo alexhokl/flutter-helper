@@ -65,13 +65,18 @@ tasks:
   flutter-coverage:
     desc: Run the Flutter tests with coverage
     dir: "{{.MOBILE_DIR}}"
-    cmd: flutter test --coverage
+    cmds:
+      - flutter test --coverage
+      # Leave the generated gRPC code in lib/proto out of the coverage report.
+      - lcov --quiet --remove coverage/lcov.info 'lib/proto/*' -o coverage/lcov.info --ignore-errors empty,empty,unused,unused
 
   flutter-coverage-html:
     desc: Run the Flutter tests with coverage in HTML
     dir: "{{.MOBILE_DIR}}"
     cmds:
       - flutter test --coverage
+      # Leave the generated gRPC code in lib/proto out of the coverage report.
+      - lcov --quiet --remove coverage/lcov.info 'lib/proto/*' -o coverage/lcov.info --ignore-errors empty,empty,unused,unused
       - genhtml coverage/lcov.info -o coverage/html
 
   lint-flutter:

@@ -1,6 +1,6 @@
 name: flutter_helper
 description: Shared infrastructure for alexhokl's Flutter apps (gRPC channel, backend config, intents, UI helpers, formatting, lint and test helpers).
-version: 0.1.0
+version: 0.1.1
 repository: https://github.com/alexhokl/flutter-helper
 publish_to: none
 
