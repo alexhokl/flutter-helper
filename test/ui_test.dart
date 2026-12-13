@@ -149,4 +149,22 @@ void main() {
     expect(copied, 'abc1234');
     expect(find.text('Git commit copied to clipboard'), findsOneWidget);
   });
+
+  testWidgets('LoadingView shows a progress indicator', (tester) async {
+    await tester.pumpWidget(wrapForTest(const LoadingView()));
+
+    expect(find.byType(CircularProgressIndicator), findsOneWidget);
+  });
+
+  testWidgets('GitCommitField follows a new commit', (tester) async {
+    await tester.pumpWidget(
+      wrapForTest(const GitCommitField(gitCommit: 'abc1234')),
+    );
+    await tester.pumpWidget(
+      wrapForTest(const GitCommitField(gitCommit: 'def5678')),
+    );
+
+    expect(find.text('def5678'), findsOneWidget);
+    expect(find.text('abc1234'), findsNothing);
+  });
 }

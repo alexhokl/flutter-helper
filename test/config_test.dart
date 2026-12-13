@@ -86,6 +86,31 @@ void main() {
     });
   });
 
+  group('BackendConfig equality', () {
+    test('equal configs share a hash code', () {
+      final a = BackendConfig.fromUrl('https://a.ts.net');
+      final b = BackendConfig.fromUrl('https://a.ts.net:443');
+
+      expect(a, b);
+      expect(a.hashCode, b.hashCode);
+    });
+
+    test('differs by host, port or scheme', () {
+      final a = BackendConfig.fromUrl('https://a.ts.net');
+
+      expect(a, isNot(BackendConfig.fromUrl('https://b.ts.net')));
+      expect(a, isNot(BackendConfig.fromUrl('https://a.ts.net:8443')));
+      expect(a, isNot(BackendConfig.fromUrl('http://a.ts.net:443')));
+    });
+
+    test('toString shows scheme, host and port', () {
+      expect(
+        BackendConfig.fromUrl('https://a.ts.net').toString(),
+        'https://a.ts.net:443',
+      );
+    });
+  });
+
   test('BuildInfo.gitCommit defaults to dev', () {
     expect(BuildInfo.gitCommit, 'dev');
     expect(BuildInfo.isDevBuild, isTrue);
