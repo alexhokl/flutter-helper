@@ -1,6 +1,6 @@
 name: flutter_helper
 description: Shared infrastructure for alexhokl's Flutter apps (gRPC channel, backend config, intents, UI helpers, formatting, lint and test helpers).
-version: 0.1.1
+version: 0.2.0
 repository: https://github.com/alexhokl/flutter-helper
 publish_to: none
 
@@ -10,6 +10,8 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  # Material Design widgets (formerly package:flutter/material.dart)
+  material_ui: ^1.13.0
   # Imported by lib/testing.dart only, so apps' tests get the helpers without
   # declaring these themselves. Nothing under lib/ other than testing.dart
   # depends on them, so they never reach a release build.

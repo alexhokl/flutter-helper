@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0
+
+- Material comes from `package:material_ui` instead of the deprecated
+  `package:flutter/material.dart`. `ThemeData` and other Material types now
+  come from `material_ui`, so apps must migrate in the same bump
+  (`dart fix --apply --code=migrate_design_widgets`).
+
 ## 0.1.1
 
 - `taskfiles/flutter.yml`: `flutter-coverage` and `flutter-coverage-html`
